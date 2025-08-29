@@ -1,3 +1,12 @@
+export interface Bullet {
+  x: number;
+  y: number;
+  velocityX: number;
+  velocityY: number;
+  damage: number;
+  playerId: number;
+}
+
 export interface PlayerState {
   x: number;
   y: number;
@@ -14,6 +23,10 @@ export interface PlayerState {
   attackCooldown: number;
   color: string;
   isPlayer1: boolean;
+  ammo: number;
+  maxAmmo: number;
+  isShooting: boolean;
+  shootCooldown: number;
 }
 
 export class Player {
@@ -37,7 +50,11 @@ export class Player {
       attackType: null,
       attackCooldown: 0,
       color: isPlayer1 ? '#3b82f6' : '#ef4444', // blue for P1, red for P2
-      isPlayer1
+      isPlayer1,
+      ammo: 30,
+      maxAmmo: 30,
+      isShooting: false,
+      shootCooldown: 0
     };
 
     this.isAI = isAI;
@@ -112,14 +129,15 @@ export class Player {
   private handleInput(): void {
     const { isPlayer1 } = this.state;
     
-    // Player 1 controls: A/D for movement, W for jump, C for punch, V for kick
-    // Player 2 controls: Arrow keys for movement, Up for jump, M for punch, N for kick
+    // Player 1 controls: A/D for movement, SPACE for jump, Q for punch, E for kick, R for shoot
+    // Player 2 controls: J/L for movement, I for jump, O for punch, U for kick, Y for shoot
     
-    const leftKey = isPlayer1 ? 'KeyA' : 'ArrowLeft';
-    const rightKey = isPlayer1 ? 'KeyD' : 'ArrowRight';
-    const jumpKey = isPlayer1 ? 'KeyW' : 'ArrowUp';
-    const punchKey = isPlayer1 ? 'KeyC' : 'KeyM';
-    const kickKey = isPlayer1 ? 'KeyV' : 'KeyN';
+    const leftKey = isPlayer1 ? 'KeyA' : 'KeyJ';
+    const rightKey = isPlayer1 ? 'KeyD' : 'KeyL';
+    const jumpKey = isPlayer1 ? 'Space' : 'KeyI';
+    const punchKey = isPlayer1 ? 'KeyQ' : 'KeyO';
+    const kickKey = isPlayer1 ? 'KeyE' : 'KeyU';
+    const shootKey = isPlayer1 ? 'KeyR' : 'KeyY';
 
     // Movement
     if (this.keys.has(leftKey)) {
@@ -144,6 +162,11 @@ export class Player {
       this.startAttack('punch');
     } else if (this.keys.has(kickKey) && !this.state.isAttacking && this.state.attackCooldown <= 0) {
       this.startAttack('kick');
+    }
+    
+    // Shooting
+    if (this.keys.has(shootKey) && !this.state.isShooting && this.state.shootCooldown <= 0 && this.state.ammo > 0) {
+      this.shoot();
     }
   }
 
@@ -183,6 +206,32 @@ export class Player {
     this.state.attackType = type;
     this.state.attackCooldown = type === 'punch' ? 30 : 45; // frames
   }
+  
+  public shoot(): Bullet | null {
+    if (this.state.ammo <= 0 || this.state.shootCooldown > 0) {
+      return null;
+    }
+    
+    this.state.isShooting = true;
+    this.state.shootCooldown = 20; // frames
+    this.state.ammo--;
+    
+    // Create bullet
+    const bulletSpeed = 12;
+    const bulletX = this.state.direction > 0 
+      ? this.state.x + this.state.width + 20
+      : this.state.x - 10;
+    const bulletY = this.state.y + 35; // Gun position
+    
+    return {
+      x: bulletX,
+      y: bulletY,
+      velocityX: bulletSpeed * this.state.direction,
+      velocityY: 0,
+      damage: 15,
+      playerId: this.state.isPlayer1 ? 1 : 2
+    };
+  }
 
   private updateAttack(): void {
     if (this.state.attackCooldown > 0) {
@@ -192,6 +241,15 @@ export class Player {
     if (this.state.isAttacking && this.state.attackCooldown <= 0) {
       this.state.isAttacking = false;
       this.state.attackType = null;
+    }
+    
+    // Update shooting cooldown
+    if (this.state.shootCooldown > 0) {
+      this.state.shootCooldown--;
+    }
+    
+    if (this.state.isShooting && this.state.shootCooldown <= 0) {
+      this.state.isShooting = false;
     }
   }
 
@@ -220,31 +278,62 @@ export class Player {
   }
 
   public render(ctx: CanvasRenderingContext2D): void {
-    // Draw player body
-    ctx.fillStyle = this.state.color;
-    ctx.fillRect(this.state.x, this.state.y, this.state.width, this.state.height);
+    const centerX = this.state.x + this.state.width / 2;
+    const centerY = this.state.y + this.state.height / 2;
 
-    // Draw direction indicator (simple arrow)
-    ctx.fillStyle = 'white';
-    const arrowX = this.state.x + this.state.width / 2;
-    const arrowY = this.state.y + 10;
+    // Draw player body (torso)
+    ctx.fillStyle = this.state.color;
+    ctx.fillRect(this.state.x + 10, this.state.y + 25, this.state.width - 20, 35);
+
+    // Draw head
+    ctx.fillStyle = '#ffdbac'; // skin color
+    ctx.beginPath();
+    ctx.arc(centerX, this.state.y + 15, 12, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Draw eyes
+    ctx.fillStyle = '#000';
+    ctx.fillRect(centerX - 6, this.state.y + 12, 2, 2);
+    ctx.fillRect(centerX + 4, this.state.y + 12, 2, 2);
+
+    // Draw legs
+    ctx.fillStyle = '#2c2c2c';
+    ctx.fillRect(this.state.x + 15, this.state.y + 60, 8, 20);
+    ctx.fillRect(this.state.x + 27, this.state.y + 60, 8, 20);
+
+    // Draw arms and guns
+    ctx.fillStyle = '#ffdbac';
+    const armLength = 20;
+    const armY = this.state.y + 35;
     
     if (this.state.direction > 0) {
-      // Right arrow
-      ctx.beginPath();
-      ctx.moveTo(arrowX - 5, arrowY);
-      ctx.lineTo(arrowX + 5, arrowY);
-      ctx.lineTo(arrowX, arrowY - 8);
-      ctx.closePath();
-      ctx.fill();
+      // Right-facing arms
+      ctx.fillRect(this.state.x + this.state.width - 5, armY, armLength, 6);
+      ctx.fillRect(this.state.x - 5, armY, armLength, 6);
+      
+      // Draw guns
+      ctx.fillStyle = '#444';
+      ctx.fillRect(this.state.x + this.state.width + 10, armY + 1, 25, 4);
+      ctx.fillRect(this.state.x + 10, armY + 1, 25, 4);
+      
+      // Gun barrels
+      ctx.fillStyle = '#222';
+      ctx.fillRect(this.state.x + this.state.width + 32, armY + 1.5, 8, 3);
+      ctx.fillRect(this.state.x + 32, armY + 1.5, 8, 3);
     } else {
-      // Left arrow
-      ctx.beginPath();
-      ctx.moveTo(arrowX + 5, arrowY);
-      ctx.lineTo(arrowX - 5, arrowY);
-      ctx.lineTo(arrowX, arrowY - 8);
-      ctx.closePath();
-      ctx.fill();
+      // Left-facing arms
+      ctx.fillRect(this.state.x - armLength + 5, armY, armLength, 6);
+      ctx.fillRect(this.state.x + this.state.width - armLength + 5, armY, armLength, 6);
+      
+      // Draw guns
+      ctx.fillStyle = '#444';
+      ctx.fillRect(this.state.x - 35, armY + 1, 25, 4);
+      ctx.fillRect(this.state.x + this.state.width - 35, armY + 1, 25, 4);
+      
+      // Gun barrels
+      ctx.fillStyle = '#222';
+      ctx.fillRect(this.state.x - 43, armY + 1.5, 8, 3);
+      ctx.fillRect(this.state.x + this.state.width - 43, armY + 1.5, 8, 3);
     }
 
     // Draw attack box if attacking

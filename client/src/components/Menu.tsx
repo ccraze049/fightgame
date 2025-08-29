@@ -37,15 +37,15 @@ export default function Menu() {
           </Button>
           
           <div className="mt-6 text-sm text-gray-400 space-y-2">
-            <div className="font-semibold text-red-400">CONTROLS:</div>
+            <div className="font-semibold text-blue-400">PLAYER CONTROLS:</div>
             <div>A/D - Move Left/Right</div>
-            <div>W - Jump</div>
-            <div>C - Punch</div>
-            <div>V - Kick</div>
+            <div>SPACE - Jump</div>
+            <div>Q - Punch, E - Kick</div>
+            <div>R - Shoot Gun 🔫</div>
             
-            <div className="font-semibold text-red-400 mt-4">AI OPPONENT:</div>
-            <div>Player 2 is controlled by AI</div>
-            <div>Fight against intelligent opponent!</div>
+            <div className="font-semibold text-red-400 mt-4">ENEMY AI:</div>
+            <div>Fights automatically with</div>
+            <div>melee and ranged attacks!</div>
           </div>
         </CardContent>
       </Card>
