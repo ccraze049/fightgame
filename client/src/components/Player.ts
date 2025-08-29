@@ -19,8 +19,9 @@ export interface PlayerState {
 export class Player {
   public state: PlayerState;
   private keys: Set<string> = new Set();
+  private isAI: boolean = false;
 
-  constructor(x: number, y: number, isPlayer1: boolean) {
+  constructor(x: number, y: number, isPlayer1: boolean, isAI: boolean = false) {
     this.state = {
       x,
       y,
@@ -39,8 +40,12 @@ export class Player {
       isPlayer1
     };
 
-    // Set up keyboard event listeners
-    this.setupKeyboardControls();
+    this.isAI = isAI;
+
+    // Set up keyboard event listeners only for human players
+    if (!isAI) {
+      this.setupKeyboardControls();
+    }
   }
 
   private setupKeyboardControls() {
@@ -69,9 +74,39 @@ export class Player {
   }
 
   public update(groundY: number, canvasWidth: number): void {
-    this.handleInput();
+    if (!this.isAI) {
+      this.handleInput();
+    }
     this.updatePhysics(groundY, canvasWidth);
     this.updateAttack();
+  }
+
+  public controlWithAI(aiDecision: any): void {
+    if (!this.isAI) return;
+
+    // Reset velocities
+    this.state.velocityX *= 0.8;
+
+    // Apply AI movement
+    if (aiDecision.move === 'left') {
+      this.state.velocityX = -5;
+      this.state.direction = -1;
+    } else if (aiDecision.move === 'right') {
+      this.state.velocityX = 5;
+      this.state.direction = 1;
+    }
+
+    // Apply AI jumping
+    if (aiDecision.jump && this.state.isGrounded) {
+      this.state.velocityY = -15;
+      this.state.isJumping = true;
+      this.state.isGrounded = false;
+    }
+
+    // Apply AI attacks
+    if (aiDecision.attack !== 'none' && !this.state.isAttacking && this.state.attackCooldown <= 0) {
+      this.startAttack(aiDecision.attack);
+    }
   }
 
   private handleInput(): void {

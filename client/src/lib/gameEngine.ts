@@ -1,5 +1,6 @@
 import { Player } from "../components/Player";
 import { checkCollision } from "./physics";
+import { PlayerAI } from "./ai/PlayerAI";
 
 export class GameEngine {
   private canvas: HTMLCanvasElement;
@@ -10,16 +11,22 @@ export class GameEngine {
   private playHitSound: () => void;
   private lastHitTime: number = 0;
   private hitCooldown: number = 500; // ms between hits
+  private aiPlayer: PlayerAI;
+  private isAIEnabled: boolean;
 
-  constructor(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, playHitSound: () => void) {
+  constructor(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, playHitSound: () => void, enableAI: boolean = true) {
     this.canvas = canvas;
     this.ctx = ctx;
     this.playHitSound = playHitSound;
     this.groundY = canvas.height - 50;
+    this.isAIEnabled = enableAI;
     
     // Initialize players
-    this.player1 = new Player(100, this.groundY - 80, true);
-    this.player2 = new Player(canvas.width - 150, this.groundY - 80, false);
+    this.player1 = new Player(100, this.groundY - 80, true, false);
+    this.player2 = new Player(canvas.width - 150, this.groundY - 80, false, enableAI);
+    
+    // Initialize AI for Player 2
+    this.aiPlayer = new PlayerAI('medium');
 
     console.log("Game engine initialized with players at:", {
       p1: { x: this.player1.state.x, y: this.player1.state.y },
@@ -28,6 +35,17 @@ export class GameEngine {
   }
 
   public update(): number | null {
+    // AI decision making for Player 2
+    if (this.isAIEnabled) {
+      const aiDecision = this.aiPlayer.makeDecision(
+        this.player2.state,
+        this.player1.state,
+        this.groundY,
+        this.canvas.width
+      );
+      this.player2.controlWithAI(aiDecision);
+    }
+
     // Update players
     this.player1.update(this.groundY, this.canvas.width);
     this.player2.update(this.groundY, this.canvas.width);
@@ -169,6 +187,9 @@ export class GameEngine {
     this.player2.state.velocityY = 0;
     this.player2.state.isAttacking = false;
     this.player2.state.attackCooldown = 0;
+
+    // Reset AI
+    this.aiPlayer = new PlayerAI('medium');
 
     console.log("Game engine reset");
   }

@@ -41,7 +41,7 @@ export default function GameUI() {
           {/* Player 2 Health */}
           <Card className="w-80 bg-black/70 border-red-500">
             <CardContent className="p-4">
-              <div className="text-red-400 font-bold mb-2">PLAYER 2</div>
+              <div className="text-red-400 font-bold mb-2">PLAYER 2 (AI)</div>
               <Progress 
                 value={player2.health} 
                 max={100}

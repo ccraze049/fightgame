@@ -23,8 +23,8 @@ export default function GameCanvas() {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 
-    // Initialize game engine
-    gameEngineRef.current = new GameEngine(canvas, ctx, playHit);
+    // Initialize game engine with AI enabled
+    gameEngineRef.current = new GameEngine(canvas, ctx, playHit, true);
     
     // Start game loop
     const gameLoop = () => {

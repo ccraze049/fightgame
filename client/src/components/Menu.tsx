@@ -18,14 +18,14 @@ export default function Menu() {
           <CardTitle className="text-4xl font-bold text-red-400">
             FIGHT GAME
           </CardTitle>
-          <p className="text-gray-300 text-lg">2D Fighting Arena</p>
+          <p className="text-gray-300 text-lg">Fight Against AI</p>
         </CardHeader>
         <CardContent className="space-y-4">
           <Button 
             onClick={handleStartGame}
             className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 text-xl"
           >
-            START FIGHT
+            FIGHT AI
           </Button>
           
           <Button 
@@ -37,17 +37,15 @@ export default function Menu() {
           </Button>
           
           <div className="mt-6 text-sm text-gray-400 space-y-2">
-            <div className="font-semibold text-red-400">PLAYER 1 CONTROLS:</div>
+            <div className="font-semibold text-red-400">CONTROLS:</div>
             <div>A/D - Move Left/Right</div>
             <div>W - Jump</div>
             <div>C - Punch</div>
             <div>V - Kick</div>
             
-            <div className="font-semibold text-red-400 mt-4">PLAYER 2 CONTROLS:</div>
-            <div>←/→ - Move Left/Right</div>
-            <div>↑ - Jump</div>
-            <div>M - Punch</div>
-            <div>N - Kick</div>
+            <div className="font-semibold text-red-400 mt-4">AI OPPONENT:</div>
+            <div>Player 2 is controlled by AI</div>
+            <div>Fight against intelligent opponent!</div>
           </div>
         </CardContent>
       </Card>
