@@ -166,7 +166,7 @@ export class Player {
 
     // Shooting
     if (this.keys.has(shootKey) && !this.state.isShooting && this.state.shootCooldown <= 0 && this.state.ammo > 0) {
-      this.shoot();
+      this.state.isShooting = true;
     }
   }
 
