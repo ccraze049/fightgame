@@ -8,6 +8,10 @@ export default function GameUI() {
   const { gamePhase, player1, player2, winner, backToMenu, resetMatch } = useFighting();
   const { toggleMute, isMuted } = useAudio();
 
+  // Force re-render when health changes
+  const player1Health = player1?.health ?? 100;
+  const player2Health = player2?.health ?? 100;
+
   if (gamePhase === 'fighting') {
     return (
       <div className="absolute inset-0 pointer-events-none">
@@ -17,19 +21,19 @@ export default function GameUI() {
           <Card className="w-80 bg-black/70 border-red-500">
             <CardContent className="p-4">
               <div className="text-blue-400 font-bold mb-2">PLAYER 1</div>
-              <Progress 
-                value={player1.health} 
+              <Progress
+                value={player1Health}
                 max={100}
                 className="h-6 bg-gray-700"
               />
               <div className="text-xs text-gray-300 mt-1">
-                Health: {player1.health}/100
+                Health: {player1Health}/100
               </div>
             </CardContent>
           </Card>
 
           {/* Mute Button */}
-          <Button 
+          <Button
             onClick={toggleMute}
             variant="outline"
             size="sm"
@@ -42,13 +46,13 @@ export default function GameUI() {
           <Card className="w-80 bg-black/70 border-red-500">
             <CardContent className="p-4">
               <div className="text-red-400 font-bold mb-2">PLAYER 2 (AI)</div>
-              <Progress 
-                value={player2.health} 
+              <Progress
+                value={player2Health}
                 max={100}
                 className="h-6 bg-gray-700"
               />
               <div className="text-xs text-gray-300 mt-1">
-                Health: {player2.health}/100
+                Health: {player2Health}/100
               </div>
             </CardContent>
           </Card>
@@ -78,20 +82,20 @@ export default function GameUI() {
             <div className="text-4xl font-bold text-red-400">
               {winner === 1 ? 'PLAYER 1 WINS!' : 'PLAYER 2 WINS!'}
             </div>
-            
+
             <div className="text-xl text-gray-300">
               {gamePhase === 'round_end' ? 'Round Complete' : 'Match Complete'}
             </div>
 
             <div className="space-y-3">
-              <Button 
+              <Button
                 onClick={resetMatch}
                 className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3"
               >
                 FIGHT AGAIN
               </Button>
-              
-              <Button 
+
+              <Button
                 onClick={backToMenu}
                 variant="outline"
                 className="w-full border-red-500 text-red-400 hover:bg-red-500/20"

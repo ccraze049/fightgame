@@ -128,10 +128,10 @@ export class Player {
 
   private handleInput(): void {
     const { isPlayer1 } = this.state;
-    
+
     // Player 1 controls: A/D for movement, SPACE for jump, Q for punch, E for kick, R for shoot
     // Player 2 controls: J/L for movement, I for jump, O for punch, U for kick, Y for shoot
-    
+
     const leftKey = isPlayer1 ? 'KeyA' : 'KeyJ';
     const rightKey = isPlayer1 ? 'KeyD' : 'KeyL';
     const jumpKey = isPlayer1 ? 'Space' : 'KeyI';
@@ -163,7 +163,7 @@ export class Player {
     } else if (this.keys.has(kickKey) && !this.state.isAttacking && this.state.attackCooldown <= 0) {
       this.startAttack('kick');
     }
-    
+
     // Shooting
     if (this.keys.has(shootKey) && !this.state.isShooting && this.state.shootCooldown <= 0 && this.state.ammo > 0) {
       this.shoot();
@@ -206,23 +206,23 @@ export class Player {
     this.state.attackType = type;
     this.state.attackCooldown = type === 'punch' ? 30 : 45; // frames
   }
-  
+
   public shoot(): Bullet | null {
     if (this.state.ammo <= 0 || this.state.shootCooldown > 0) {
       return null;
     }
-    
+
     this.state.isShooting = true;
     this.state.shootCooldown = 20; // frames
     this.state.ammo--;
-    
+
     // Create bullet
     const bulletSpeed = 12;
-    const bulletX = this.state.direction > 0 
+    const bulletX = this.state.direction > 0
       ? this.state.x + this.state.width + 20
       : this.state.x - 10;
     const bulletY = this.state.y + 35; // Gun position
-    
+
     return {
       x: bulletX,
       y: bulletY,
@@ -242,12 +242,12 @@ export class Player {
       this.state.isAttacking = false;
       this.state.attackType = null;
     }
-    
+
     // Update shooting cooldown
     if (this.state.shootCooldown > 0) {
       this.state.shootCooldown--;
     }
-    
+
     if (this.state.isShooting && this.state.shootCooldown <= 0) {
       this.state.isShooting = false;
     }
@@ -258,11 +258,11 @@ export class Player {
 
     const attackWidth = this.state.attackType === 'punch' ? 30 : 40;
     const attackHeight = this.state.attackType === 'punch' ? 30 : 35;
-    
-    const attackX = this.state.direction > 0 
-      ? this.state.x + this.state.width 
+
+    const attackX = this.state.direction > 0
+      ? this.state.x + this.state.width
       : this.state.x - attackWidth;
-    
+
     const attackY = this.state.y + (this.state.attackType === 'kick' ? 40 : 20);
 
     return {
@@ -305,17 +305,17 @@ export class Player {
     ctx.fillStyle = '#ffdbac';
     const armLength = 20;
     const armY = this.state.y + 35;
-    
+
     if (this.state.direction > 0) {
       // Right-facing arms
       ctx.fillRect(this.state.x + this.state.width - 5, armY, armLength, 6);
       ctx.fillRect(this.state.x - 5, armY, armLength, 6);
-      
+
       // Draw guns
       ctx.fillStyle = '#444';
       ctx.fillRect(this.state.x + this.state.width + 10, armY + 1, 25, 4);
       ctx.fillRect(this.state.x + 10, armY + 1, 25, 4);
-      
+
       // Gun barrels
       ctx.fillStyle = '#222';
       ctx.fillRect(this.state.x + this.state.width + 32, armY + 1.5, 8, 3);
@@ -324,12 +324,12 @@ export class Player {
       // Left-facing arms
       ctx.fillRect(this.state.x - armLength + 5, armY, armLength, 6);
       ctx.fillRect(this.state.x + this.state.width - armLength + 5, armY, armLength, 6);
-      
+
       // Draw guns
       ctx.fillStyle = '#444';
       ctx.fillRect(this.state.x - 35, armY + 1, 25, 4);
       ctx.fillRect(this.state.x + this.state.width - 35, armY + 1, 25, 4);
-      
+
       // Gun barrels
       ctx.fillStyle = '#222';
       ctx.fillRect(this.state.x - 43, armY + 1.5, 8, 3);
