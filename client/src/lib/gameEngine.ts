@@ -350,6 +350,9 @@ export class GameEngine {
     this.player1.state.velocityY = 0;
     this.player1.state.isAttacking = false;
     this.player1.state.attackCooldown = 0;
+    this.player1.state.ammo = 30;
+    this.player1.state.isShooting = false;
+    this.player1.state.shootCooldown = 0;
 
     this.player2.state.x = this.canvas.width - 150;
     this.player2.state.y = this.groundY - 80;
@@ -358,6 +361,12 @@ export class GameEngine {
     this.player2.state.velocityY = 0;
     this.player2.state.isAttacking = false;
     this.player2.state.attackCooldown = 0;
+    this.player2.state.ammo = 30;
+    this.player2.state.isShooting = false;
+    this.player2.state.shootCooldown = 0;
+    
+    // Clear all bullets
+    this.bullets = [];
 
     // Reset AI
     this.aiPlayer = new PlayerAI('medium');
