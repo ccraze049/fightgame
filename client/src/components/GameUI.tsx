@@ -62,12 +62,12 @@ export default function GameUI() {
         <div className="absolute bottom-4 left-4 right-4 flex justify-between text-xs text-gray-400 pointer-events-auto">
           <div className="bg-black/70 p-2 rounded">
             <div className="text-blue-400 font-bold">PLAYER 1:</div>
-            <div>←/→-Move SPACE-Jump H-Punch K-Kick F-Shoot</div>
+            <div>←/→-Move H-Punch K-Kick SPACE-Shoot</div>
           </div>
           <div className="bg-black/70 p-2 rounded">
             <div className="text-red-400 font-bold">INFO:</div>
             <div>Use guns for ranged damage!</div>
-            <div>F to Shoot - 30 bullets each</div>
+            <div>SPACE to Shoot - 30 bullets each</div>
           </div>
         </div>
       </div>
