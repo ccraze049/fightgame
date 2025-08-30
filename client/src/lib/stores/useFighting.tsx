@@ -6,6 +6,7 @@ export type GamePhase = "menu" | "fighting" | "round_end" | "match_end";
 interface PlayerStats {
   health: number;
   wins: number;
+  lastUpdate: number; // Add timestamp to force re-renders
 }
 
 interface FightingState {

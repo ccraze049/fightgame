@@ -366,14 +366,8 @@ export class GameEngine {
   }
   
   private checkPlayerShooting(): void {
-    // Handle Player 1 shooting - check if SPACE key is pressed
-    if (!this.player1.state.isShooting && this.player1.state.shootCooldown <= 0 && this.player1.state.ammo > 0) {
-      const bullet = this.player1.shoot();
-      if (bullet) {
-        this.bullets.push(bullet);
-        console.log("Player 1 fires bullet:", bullet);
-      }
-    }
+    // Handle Player 1 shooting - only when manually triggered
+    // Shooting is now handled directly in Player.ts handleInput method
     
     // Handle Player 2 shooting (AI controlled)
     if (this.player2.state.isShooting && this.player2.state.shootCooldown <= 0) {
