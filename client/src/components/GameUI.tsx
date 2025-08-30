@@ -62,7 +62,7 @@ export default function GameUI() {
         <div className="absolute bottom-4 left-4 right-4 flex justify-between text-xs text-gray-400 pointer-events-auto">
           <div className="bg-black/70 p-2 rounded">
             <div className="text-blue-400 font-bold">PLAYER:</div>
-            <div>A/D-Move SPACE-Jump Q-Punch E-Kick R-Shoot</div>
+            <div>A/D-Move SPACE-Jump H-Punch K-Kick F-Shoot</div>
           </div>
           <div className="bg-black/70 p-2 rounded">
             <div className="text-red-400 font-bold">INFO:</div>

@@ -129,15 +129,15 @@ export class Player {
   private handleInput(): void {
     const { isPlayer1 } = this.state;
 
-    // Player 1 controls: A/D for movement, SPACE for jump, Q for punch, E for kick, R for shoot
+    // Player 1 controls: A/D for movement, SPACE for jump, H for punch, K for kick, F for shoot
     // Player 2 controls: J/L for movement, I for jump, O for punch, U for kick, Y for shoot
 
     const leftKey = isPlayer1 ? 'KeyA' : 'KeyJ';
     const rightKey = isPlayer1 ? 'KeyD' : 'KeyL';
     const jumpKey = isPlayer1 ? 'Space' : 'KeyI';
-    const punchKey = isPlayer1 ? 'KeyQ' : 'KeyO';
-    const kickKey = isPlayer1 ? 'KeyE' : 'KeyU';
-    const shootKey = isPlayer1 ? 'KeyR' : 'KeyY';
+    const punchKey = isPlayer1 ? 'KeyH' : 'KeyO';
+    const kickKey = isPlayer1 ? 'KeyK' : 'KeyU';
+    const shootKey = isPlayer1 ? 'KeyF' : 'KeyY';
 
     // Movement
     if (this.keys.has(leftKey)) {
