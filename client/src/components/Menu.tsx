@@ -38,10 +38,10 @@ export default function Menu() {
           
           <div className="mt-6 text-sm text-gray-400 space-y-2">
             <div className="font-semibold text-blue-400">PLAYER CONTROLS:</div>
-            <div>A/D - Move Left/Right</div>
+            <div>←/→ - Move Left/Right</div>
             <div>SPACE - Jump</div>
-            <div>Q - Punch, E - Kick</div>
-            <div>R - Shoot Gun 🔫</div>
+            <div>H - Punch, K - Kick</div>
+            <div>F - Shoot Gun 🔫</div>
             
             <div className="font-semibold text-red-400 mt-4">ENEMY AI:</div>
             <div>Fights automatically with</div>
