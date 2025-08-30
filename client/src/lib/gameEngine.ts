@@ -366,11 +366,12 @@ export class GameEngine {
   }
   
   private checkPlayerShooting(): void {
-    // Handle Player 1 shooting
-    if (this.player1.state.isShooting && this.player1.state.shootCooldown <= 0) {
+    // Handle Player 1 shooting - check if SPACE key is pressed
+    if (!this.player1.state.isShooting && this.player1.state.shootCooldown <= 0 && this.player1.state.ammo > 0) {
       const bullet = this.player1.shoot();
       if (bullet) {
         this.bullets.push(bullet);
+        console.log("Player 1 fires bullet:", bullet);
       }
     }
     
@@ -379,6 +380,7 @@ export class GameEngine {
       const bullet = this.player2.shoot();
       if (bullet) {
         this.bullets.push(bullet);
+        console.log("Player 2 fires bullet:", bullet);
       }
     }
   }

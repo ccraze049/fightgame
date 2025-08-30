@@ -129,12 +129,13 @@ export class Player {
   private handleInput(): void {
     const { isPlayer1 } = this.state;
 
-    // Player 1 controls: Arrow Keys for movement, SPACE for shoot, H for punch, K for kick
+    // Player 1 controls: Arrow Keys for movement, SPACE for shoot, H for punch, K for kick, W/S for jump
     // Player 2 controls: J/L for movement, I for jump, O for punch, U for kick, Y for shoot
 
     const leftKey = isPlayer1 ? 'ArrowLeft' : 'KeyJ';
     const rightKey = isPlayer1 ? 'ArrowRight' : 'KeyL';
-    const jumpKey = isPlayer1 ? null : 'KeyI'; // Remove jump for Player 1
+    const jumpKey1 = isPlayer1 ? 'KeyW' : 'KeyI'; // W key for Player 1 jump
+    const jumpKey2 = isPlayer1 ? 'KeyS' : null; // S key for Player 1 jump
     const punchKey = isPlayer1 ? 'KeyH' : 'KeyO';
     const kickKey = isPlayer1 ? 'KeyK' : 'KeyU';
     const shootKey = isPlayer1 ? 'Space' : 'KeyY'; // SPACE for Player 1 shoot
@@ -150,8 +151,11 @@ export class Player {
       this.state.velocityX *= 0.8; // Apply friction
     }
 
-    // Jumping (only for Player 2)
-    if (jumpKey && this.keys.has(jumpKey) && this.state.isGrounded) {
+    // Jumping - Player 1 can use W or S keys, Player 2 uses I key
+    if (this.state.isGrounded && (
+        this.keys.has(jumpKey1) || 
+        (jumpKey2 && this.keys.has(jumpKey2))
+      )) {
       this.state.velocityY = -15;
       this.state.isJumping = true;
       this.state.isGrounded = false;
